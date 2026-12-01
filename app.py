@@ -202,16 +202,75 @@ if page == PAGES[0]:
     not only on **brand-new patients**, but also across **completely different hospitals and recording equipment**.
     """)
 
-    with st.expander("💡 New to Brainwaves & Medical AI? Read This 30-Second Weather Analogy", expanded=True):
-        st.markdown("""
-        Think of seizure prediction like a **storm barometer**:
-        - ☀️ **Interictal (`Label = 0`):** Clear, calm weather—normal brain activity at least **2 hours away** from any seizure.
-        - 🌦️ **Preictal (`Label = 1`):** Falling barometric pressure **30 to 5 minutes before a storm**—subtle electrical shifts our AI tries to spot early so a patient can sit down or take rescue medication.
-        - ⛈️ **Ictal:** The active thunderstorm itself—excluded from training because warning someone *during* a seizure is too late.
-        - 🎛️ **Alert Threshold (`0.1` vs `0.5`):** How sensitive you set the storm siren—a low setting (`0.1`) catches almost every approaching storm (`76.2%` recall) at the cost of more false alarms.
+    # ---------------------------------------------------------
+    # 1. PLAIN-ENGLISH VISUAL GUIDE (FOR NON-TECH READERS)
+    # ---------------------------------------------------------
+    st.markdown("### 🗺️ The Whole Project in 60 Seconds (Visual Overview)")
+
+    step1, arr1, step2, arr2, step3, arr3, step4 = st.columns([4, 0.5, 4, 0.5, 4, 0.5, 4])
+
+    with step1:
+        st.info("""
+        **1️⃣ Two-Hospital Data**  
+        🏥 **Boston & Italy**  
+        Collected scalp brainwave (**EEG**) recordings from **10 children in Boston** (CHB-MIT) and **8 adults in Italy** (Siena), standardizing different machines into one shared 16-sensor layout.
+        """)
+    with arr1:
+        st.markdown("<h3 style='text-align: center; padding-top: 45px;'>➡️</h3>", unsafe_allow_html=True)
+
+    with step2:
+        st.info("""
+        **2️⃣ The Warning Window**  
+        ⏱️ **30 to 5 Mins Before**  
+        Split recordings into **30-second clips**. Trained a **1D-CNN** AI model to distinguish **calm baseline brainwaves** from the **25-minute pre-seizure window**.
+        """)
+    with arr2:
+        st.markdown("<h3 style='text-align: center; padding-top: 45px;'>➡️</h3>", unsafe_allow_html=True)
+
+    with step3:
+        st.warning("""
+        **3️⃣ Two Tough Stress Tests**  
+        🧪 **New People & Equipment**  
+        - **Test A:** Tested on a **brand-new patient** the AI had never seen.  
+        - **Test B:** Deployed the Boston-trained AI to **Italy**—accuracy dropped initially, then recovered after light calibration on 4 Italian patients.
+        """)
+    with arr3:
+        st.markdown("<h3 style='text-align: center; padding-top: 45px;'>➡️</h3>", unsafe_allow_html=True)
+
+    with step4:
+        st.success("""
+        **4️⃣ Bedside Reality Check**  
+        🚨 **Alerts vs. False Alarms**  
+        After local calibration, the AI caught **76.2% of pre-seizure clips** (warning ahead of **100% of seizure events**), cutting false alarms by **~29%** vs. traditional models.
         """)
 
-    # Top-level KPI Summary Strip
+    # ---------------------------------------------------------
+    # 2. COMBINED ANALOGIES & CLINICAL CONTEXT EXPANDER
+    # ---------------------------------------------------------
+    with st.expander("💡 New to Brainwaves & Medical AI? Read This 30-Second Plain-English Guide", expanded=True):
+        ana_col1, ana_col2 = st.columns(2)
+
+        with ana_col1:
+            st.markdown("""
+            **🌦️ The Storm Barometer Analogy (What the AI Looks For):**
+            - ☀️ **Interictal (`Label = 0`):** Clear, calm weather—normal brain activity at least **2 hours away** from any seizure.
+            - 🌦️ **Preictal (`Label = 1`):** Falling barometric pressure **30 to 5 minutes before a storm**—subtle electrical shifts our AI spots early so a patient can sit down or take rescue medication.
+            - ⛈️ **Ictal:** The active seizure itself—excluded from training because warning someone *during* a seizure is too late.
+            - 🎛️ **Alert Threshold (`0.1` vs `0.5`):** How sensitive you set the siren—a low setting (`0.1`) catches almost every approaching storm (`76.2%` recall) at the cost of more false alarms.
+            """)
+
+        with ana_col2:
+            st.markdown("""
+            **🩺 Clinical Reality Check (Why This Study Matters):**
+            - **Why not '99% accuracy' like some papers?** Training and testing on the *same* patient lets an AI memorize that individual's personal brain rhythm (`0.990` AUC). Testing on a **brand-new patient** (`0.568` AUC) is much harder—and is the only honest way to test a real hospital tool.
+            - **What is 'Domain Shift'?** Like training a cardiologist on one brand of ECG machine in Boston and handing them printouts from a different machine in Italy—subtle hardware and age differences cause misreads until recalibrated (`0.395` → `0.589` AUC).
+            - **Next step for bedside use:** Smoothing consecutive 30-second alerts (e.g., triggering an alarm only after 4 red clips in a row) to prevent nurse alarm fatigue.
+            """)
+
+    # ---------------------------------------------------------
+    # 3. TOP-LEVEL KPI SUMMARY STRIP (FOR TECHNICAL REVIEWERS)
+    # ---------------------------------------------------------
+    st.markdown("### 📊 Headline Engineering & Clinical Metrics")
     k1, k2, k3, k4 = st.columns(4)
     k1.metric("Total EEG Data", "31,147 Windows", "CHB-MIT (28,025) + Siena (3,122)")
     k2.metric("Unseen-Patient AUC", "0.568", "1D-CNN vs 0.438 Best Baseline")
