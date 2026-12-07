@@ -441,15 +441,18 @@ elif page == PAGES[1]:
     # --- FIGURE 4 ---
     st.markdown("#### 2. Slicing Continuous Brainwaves into Overlapping Clips (`Figure 4`)")
     st.caption("💡 **TL;DR Takeaway:** Sliding 30-second windows with 50% overlap doubles our training clips and ensures no pre-seizure transition gets cut in half.")
-    show_image("figure_04_windowing_labelling.png", "Figure 4: Sliding overlapping windows across the timeline", size="wide")
+    show_image("Labelling fi4.png", "Figure 4: Sliding overlapping windows across the timeline", size="wide")
     st.info("""
     **How to read every part of this diagram:**
-- **Horizontal Axis (`0` to `200`):** Time moving forward in minutes (illustrative scale).
-- **Vertical Dashed Line (`x = 180`):** **Seizure Onset**—the exact moment the seizure begins.
-- **Light-Blue Shaded Band (`x = 120` to `150`):** **Pre-ictal Warning Zone**—a 30-minute illustrative warning window ending well before onset at `180` (in our real pipeline, this zone is **30 to 5 minutes** before onset).
-- **White Gap (`x = 150` to `180`):** The **excluded buffer zone** right before the seizure—any clip falling here is discarded.
-- **Why does the horizontal bar change colors?** Each colored block represents one **sliding time window** (`30 seconds` in our real model). Because each new window slides forward by only **half a window (`15 seconds` / 50% overlap)**, each color transition shows where the next overlapping clip begins.
-- **How clips get labeled:** Clips inside the light-blue shaded zone (olive & cyan segments) are labeled **`1` (Warning)**. Clips far to the left (at least 2 hours away in real data) are labeled **`0` (Normal)**. Clips touching the buffer or dashed seizure line (far right) are dropped.
+    - **Top Panel — Timeline & Label Zones (Minutes):**
+      - **Green Band (`0` to `60` min — Interictal / Normal, `Label = 0`):** Calm baseline brainwaves recorded at least **2 hours away** from any seizure.
+      - **Grey Band (`60` to `150` min — Excluded Transition):** Closer than 2 hours to a seizure, so clips here are dropped to avoid ambiguous labels.
+      - **Blue Band (`150` to `175` min — Pre-ictal Warning Zone, `Label = 1`):** The **25-minute warning window (`30` to `5` minutes before onset)** that the model learns to detect.
+      - **Orange Band (`175` to `180` min — Excluded 5-Minute Buffer):** The final **5 minutes** right before onset—discarded so the model learns early pre-seizure changes rather than immediate seizure onset.
+      - **Red Dashed Line (`180` min):** Exact moment the seizure begins.
+    - **Bottom Panel — Zoomed-In Sliding Windows (Seconds):**
+      - Each bar represents one **30-second EEG clip** (`7,680` samples per channel at `256 Hz`).
+      - Each new window slides forward by **15 seconds (`50%` overlap)** so subtle brainwave transitions are never missed at a clip boundary.
     """)
 
     st.markdown("---")
