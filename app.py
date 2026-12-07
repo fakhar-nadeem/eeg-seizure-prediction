@@ -213,7 +213,7 @@ if page == PAGES[0]:
         st.info("""
         **1️⃣ Two-Hospital Data**  
         🏥 **Boston & Italy**  
-        Collected scalp brainwave (**EEG**) recordings from **10 children in Boston** (CHB-MIT) and **8 adults in Italy** (Siena), standardizing different machines into one shared 16-sensor layout.
+        Collected scalp brainwave (**EEG**) recordings from **10 children in Boston** (CHB-MIT) and **8 adults in Italy** (Siena), Converting recordings from different machines into one identical 16-sensor setup.
         """)
     with arr1:
         st.markdown("<h3 style='text-align: center; padding-top: 45px;'>➡️</h3>", unsafe_allow_html=True)
@@ -222,7 +222,7 @@ if page == PAGES[0]:
         st.info("""
         **2️⃣ The Warning Window**  
         ⏱️ **30 to 5 Mins Before**  
-        Split recordings into **30-second clips**. Trained a **1D-CNN** AI model to distinguish **calm baseline brainwaves** from the **25-minute pre-seizure window**.
+        Broke recordings into **30-second segments** so a **deep learning model** could learn to separate normal brainwaves from the **25-minute pre-seizure period**.
         """)
     with arr2:
         st.markdown("<h3 style='text-align: center; padding-top: 45px;'>➡️</h3>", unsafe_allow_html=True)
@@ -231,8 +231,8 @@ if page == PAGES[0]:
         st.warning("""
         **3️⃣ Two Tough Stress Tests**  
         🧪 **New People & Equipment**  
-        - **Test A:** Tested on a **brand-new patient** the AI had never seen.  
-        - **Test B:** Deployed the Boston-trained AI to **Italy**—accuracy dropped initially, then recovered after light calibration on 4 Italian patients.
+        - **Test A:** Checked if the ML model could spot seizure warnings in a completely new patient excluded from training..  
+        - **Test B:** Tested the Boston-trained ML model at a hospital in Italy—scores dipped on unfamiliar equipment, then recovered after fine-tuning on just 4 Italian patients.
         """)
     with arr3:
         st.markdown("<h3 style='text-align: center; padding-top: 45px;'>➡️</h3>", unsafe_allow_html=True)
@@ -241,7 +241,7 @@ if page == PAGES[0]:
         st.success("""
         **4️⃣ Bedside Reality Check**  
         🚨 **Alerts vs. False Alarms**  
-        After local calibration, the AI caught **76.2% of pre-seizure clips** (warning ahead of **100% of seizure events**), cutting false alarms by **~29%** vs. traditional models.
+        After light local calibration, the ML model warned ahead of 100% of upcoming seizures (flagging 76.2% of individual 30-second pre-seizure clips) while cutting false alarms during normal periods by ~29% compared to classic ML models.
         """)
 
     # ---------------------------------------------------------
@@ -313,14 +313,14 @@ if page == PAGES[0]:
             "Best Model": "Patient-Specific LR",
             "ROC-AUC": "0.990",
             "Recall / Sensitivity": "94.8%",
-            "Key Takeaway": "Upper-bound ceiling when training & testing on the same person"
+            "Key Takeaway": "Almost perfect performance when training & testing on the same person"
         },
         {
             "Experiment Stage": "Act I (RQ1): Unseen Patients (CHB-MIT LOPO)",
             "Best Model": "1D-CNN (Threshold 0.1)",
             "ROC-AUC": "0.568",
             "Recall / Sensitivity": "54.9%",
-            "Key Takeaway": "Beats LR (0.416 AUC) & RF (0.438 AUC) on brand-new patients"
+            "Key Takeaway": "This approach beats traditional methods "LR (0.416 AUC) & RF (0.438 AUC)" on brand-new patients"
         },
         {
             "Experiment Stage": "Act IIa (RQ2): Zero-Shot New Hospital (Siena)",
