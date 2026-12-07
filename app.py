@@ -441,7 +441,7 @@ elif page == PAGES[1]:
     # --- FIGURE 4 ---
     st.markdown("#### 2. Slicing Continuous Brainwaves into Overlapping Clips (`Figure 4`)")
     st.caption("💡 **TL;DR Takeaway:** Sliding 30-second windows with 50% overlap doubles our training clips and ensures no pre-seizure transition gets cut in half.")
-    show_image("Labelling fi4.png", "Figure 4: Sliding overlapping windows across the timeline", size="wide")
+    show_image("figure_04_windowing_labelling.png", "Figure 4: Sliding overlapping windows across the timeline", size="wide")
     st.info("""
     **How to read every part of this diagram:**
     - **Top Panel — Timeline & Label Zones (Minutes):**
