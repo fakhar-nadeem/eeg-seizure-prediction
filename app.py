@@ -320,7 +320,7 @@ if page == PAGES[0]:
             "Best Model": "1D-CNN (Threshold 0.1)",
             "ROC-AUC": "0.568",
             "Recall / Sensitivity": "54.9%",
-            "Key Takeaway": "This approach beats traditional methods "LR (0.416 AUC) & RF (0.438 AUC)" on brand-new patients"
+            "Key Takeaway": "This approach beats traditional methods 'LR (0.416 AUC) & RF (0.438 AUC)' on brand-new patients"
         },
         {
             "Experiment Stage": "Act IIa (RQ2): Zero-Shot New Hospital (Siena)",
