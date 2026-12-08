@@ -271,15 +271,15 @@ if page == PAGES[0]:
     # 3. TOP-LEVEL KPI SUMMARY STRIP (FOR TECHNICAL REVIEWERS)
     # ---------------------------------------------------------
     st.markdown("### 📊 Engineering & Clinical Metrics")
-k1, k2, k3, k4, k5 = st.columns(5)
-k1.metric("Total EEG Data", "31,147" \
-" Windows", "CHB-MIT (28,025) "\
-"+" \
-" Siena (3,122)")
-k2.metric("Unseen-Patient AUC", "0.568", "1D-CNN vs 0.438 Best Baseline")
-k3.metric("Cross-Hospital Recovery", "0.585 AUC", "+0.190 after 5-epoch fine-tuning")
-k4.metric("Fine-Tuned Sensitivity", "73.9% Recall", "Window recall @ 0.1 threshold")
-k5.metric("Fine-Tuned Accuracy", "66.1%", "F1: 0.782 | 100% Event Sens.")
+    k1, k2, k3, k4, k5 = st.columns(5)
+    k1.metric("Total EEG Data", "31,147" \
+    " Windows", "CHB-MIT (28,025) "\
+    "+" \
+    " Siena (3,122)")
+    k2.metric("Unseen-Patient AUC", "0.568", "1D-CNN vs 0.438 Best Baseline")
+    k3.metric("Cross-Hospital Recovery", "0.585 AUC", "+0.190 after 5-epoch fine-tuning")
+    k4.metric("Fine-Tuned Sensitivity", "73.9% Recall", "Window recall @ 0.1 threshold")
+    k5.metric("Fine-Tuned Accuracy", "66.1%", "F1: 0.782 | 100% Event Sens.")
 
     st.markdown("---")
 
