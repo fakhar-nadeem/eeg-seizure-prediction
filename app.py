@@ -82,7 +82,7 @@ def render_chapter_nav(current_idx):
 # ---------------------------------------------------------
 # Sidebar Navigation & Searchable Plain-English Glossary
 # ---------------------------------------------------------
-st.sidebar.title("🧠 Project Showcase ")
+st.sidebar.title("Project Showcase ")
 page = st.sidebar.radio("Select Section:", PAGES, key="current_page")
 
 # Format: (Abbreviation / Term, Stands For (Full Form), Category, Plain-English Meaning)
@@ -196,7 +196,7 @@ st.markdown("---")
 # PAGE 0: EXECUTIVE SUMMARY & PROJECT TAKEAWAYS
 # =========================================================
 if page == PAGES[0]:
-    st.header("CompleteProject Overview:")
+    st.header("Complete Project Overview:")
     st.write("""
     This project investigates whether deep learning can predict epileptic seizures **5 to 30 minutes before onset** 
     not only on **brand-new patients**, but also across **completely different hospitals and recording equipment**.
@@ -271,12 +271,15 @@ if page == PAGES[0]:
     # 3. TOP-LEVEL KPI SUMMARY STRIP (FOR TECHNICAL REVIEWERS)
     # ---------------------------------------------------------
     st.markdown("### 📊 Engineering & Clinical Metrics")
-    k1, k2, k3, k4, k5 = st.columns(5)
-    k1.metric("Total EEG Data", "31,147 Windows", "CHB-MIT (28,025) + Siena (3,122)")
-    k2.metric("Unseen-Patient AUC", "0.568", "1D-CNN vs 0.438 Best Baseline Model")
-    k3.metric("Cross-Hospital Recovery", "0.585 AUC", "+0.190 after 5-epoch fine-tuning")
-    k4.metric("Fine-Tuned Sensitivity", "75.5% Recall", "At 0.1 clinical alert threshold")
-    k5.metric("Fine-Tuned Specificity", "67.8% AUC", "At 0.1 clinical alert threshold")
+k1, k2, k3, k4, k5 = st.columns(5)
+k1.metric("Total EEG Data", "31,147" \
+" Windows", "CHB-MIT (28,025) "\
+"+" \
+" Siena (3,122)")
+k2.metric("Unseen-Patient AUC", "0.568", "1D-CNN vs 0.438 Best Baseline")
+k3.metric("Cross-Hospital Recovery", "0.585 AUC", "+0.190 after 5-epoch fine-tuning")
+k4.metric("Fine-Tuned Sensitivity", "73.9% Recall", "Window recall @ 0.1 threshold")
+k5.metric("Fine-Tuned Accuracy", "66.1%", "F1: 0.782 | 100% Event Sens.")
 
     st.markdown("---")
 
@@ -406,7 +409,7 @@ if page == PAGES[0]:
 # PAGE 1: ARCHITECTURE & METHODOLOGY
 # =========================================================
 elif page == PAGES[1]:
-    st.header("1. Architecture & Methodology: Turning Raw Brainwaves into Early Warnings")
+    st.header("Architecture & Methodology: Turning Raw Brainwaves into Early Warnings")
     st.write("Before training any model, raw hospital EEG recordings must be cleaned, sliced into time windows, and standardized so two completely different hospitals speak the same data language.")
 
     # Quick at-a-glance math strip
@@ -424,7 +427,7 @@ elif page == PAGES[1]:
     st.write("Before training any model, we must teach it which parts of a patient's brainwave recording count as 'normal', which parts count as an 'impending seizure warning', and which parts must be thrown away.")
 
     # --- FIGURE 1 ---
-    st.markdown("#### 1. How a Patient's Timeline is Divided (`Figure 1`)")
+    st.markdown("#### 1. How a Patient's Timeline is Divided")
     st.caption("💡 **TL;DR Takeaway:** Only calm baseline brainwaves (≥2 hrs away) and early warning waves (`T - 30m` to `T - 5m` before onset) are kept; the 5-minute pre-onset buffer, active seizure, and post-seizure recovery phases are excluded.")
     show_image("figure_01_eeg_phase_timeline.png", "Figure 1: EEG phase timeline used for seizure prediction labelling", size="wide")
     st.info("""
@@ -440,9 +443,9 @@ elif page == PAGES[1]:
     st.markdown("---")
 
     # --- FIGURE 4 ---
-    st.markdown("#### 2. Slicing Continuous Brainwaves into Overlapping Clips (`Figure 4`)")
+    st.markdown("#### 2. Slicing Continuous Brainwaves into Overlapping Clips")
     st.caption("💡 **TL;DR Takeaway:** Sliding 30-second windows with 50% overlap doubles our training clips and ensures no pre-seizure transition gets cut in half.")
-    show_image("figure_04_windowing_labelling.png", "Figure 4: Sliding overlapping windows across the timeline", size="wide")
+    show_image("figure_04_windowing_labelling.png", "Figure 2: Sliding overlapping windows across the timeline", size="wide")
     st.info("""
     **How to read every part of this diagram:**
     - **Top Panel — Timeline & Label Zones (Minutes):**
@@ -465,7 +468,7 @@ elif page == PAGES[1]:
     st.write("Hospital EEG files are huge, noisy, and recorded differently depending on the country and equipment. Before any ML model can learn from them, every recording passes through an automated 7-stage assembly line.")
 
     # --- FIGURE 3 ---
-    st.markdown("#### 1. The 7-Step Signal Assembly Line (`Figure 3`)")
+    st.markdown("#### 1. The 7-Step Signal Assembly Line")
     st.caption("💡 **TL;DR Takeaway:** Every raw hospital file passes through identical cleaning, resampling (256 Hz), bandpass filtering (0.5–40 Hz), windowing, and disk caching before reaching the model.")
     show_image("figure_03_preprocessing_pipeline.png", "Figure 3: Full preprocessing and labelling pipeline", size="wide")
     st.info("""
@@ -482,9 +485,9 @@ elif page == PAGES[1]:
     st.markdown("---")
 
     # --- FIGURE 5 ---
-    st.markdown("#### 2. Making Boston & Italy Speak the Same Sensor Language (`Figure 5`)")
+    st.markdown("#### 2. Making Boston & Italy Speak the Same Sensor Language")
     st.caption("💡 **TL;DR Takeaway:** Siena's single-sensor recordings are mathematically subtracted into pairs so both hospitals share the exact same 16 bipolar channels.")
-    show_image("figure_05_channel_harmonisation.png", "Figure 5: Unifying two different electrode wiring methods into one 16-channel standard", size="wide")
+    show_image("figure_05_channel_harmonisation.png", "Figure 4: Unifying two different electrode wiring methods into one 16-channel standard", size="wide")
     st.info("""
     **How to read the three boxes & inward arrows:**
     - **Why do both outer arrows point toward the center?** Because two completely different hospital setups (left and right) are being converted into **one shared middle format** so a single ML model can read both.
@@ -501,9 +504,9 @@ elif page == PAGES[1]:
     # =========================================================
     # STEP C: THE 1D-CNN ARCHITECTURE (FIGURE 8)
     # =========================================================
-    st.subheader("Step C: How the 1D-CNN Reads Raw Brainwaves (`Figure 8`)")
+    st.subheader("Step C: How the 1D-CNN Reads Raw Brainwaves")
     st.caption("💡 **TL;DR Takeaway:** Rather than relying on hand-crafted summary numbers, the 1D-CNN scans all 16 raw brainwave curves through two convolutional blocks and outputs a 0–1 seizure risk score.")
-    show_image("figure_08_cnn_architecture.png", "Figure 8: 1D-CNN architecture used across LOPO, zero-shot, and fine-tuning experiments", size="wide")
+    show_image("figure_08_cnn_architecture.png", "Figure 5: 1D-CNN architecture used across LOPO, zero-shot, and fine-tuning experiments", size="wide")
     st.success("""
     **How to read this diagram (Follow the arrows Left → Right):**
     - **Box 1 — `Input EEG (16 ch × 7680)`:** Each input clip is a 2D matrix of **`16` harmonized brain channels** by **`7,680` time samples** (`30 seconds × 256 Hz = 7,680` readings per channel).
@@ -523,7 +526,7 @@ elif page == PAGES[1]:
 # PAGE 2: DATASET CHARACTERISTICS
 # =========================================================
 elif page == PAGES[2]:
-    st.header("2. Dataset Characteristics: Boston vs. Italy")
+    st.header("Dataset Characteristics: Boston vs. Italy")
     st.write("Before judging any model's score, we need to look at how much brainwave data was collected from each hospital and how rare pre-seizure warning clips actually are compared to normal brain activity.")
 
     # Quick at-a-glance dataset summary strip
@@ -538,9 +541,9 @@ elif page == PAGES[2]:
     # =========================================================
     # SECTION A: BOSTON VS ITALY COMPARISON (FIGURE 2 & TABLE 2)
     # =========================================================
-    st.subheader("Step A: Comparing Both Hospital Datasets Side-by-Side (`Figure 2`)")
+    st.subheader("Step A: Comparing Both Hospital Datasets Side-by-Side ")
     st.caption("💡 **TL;DR Takeaway:** CHB-MIT has nearly 9× more windows (`28,025` vs. `3,122`) and is dominated by normal recordings, whereas Siena has fewer total windows but a higher share of pre-seizure clips.")
-    show_image("figure_02_chb_vs_siena_comparison.png", "Figure 2: CHB-MIT vs. Siena dataset comparison with exact patient and window counts", size="medium")
+    show_image("figure_02_chb_vs_siena_comparison.png", "Figure 6: CHB-MIT vs. Siena dataset comparison with exact patient and window counts", size="medium")
     st.info("""
     **How to read every bar and label on this chart:**
     - **Horizontal Axis:** Two hospital cohorts—**CHB-MIT** (Boston, left) and **Siena** (Italy, right).
@@ -552,7 +555,7 @@ elif page == PAGES[2]:
     - **Key Visual Contrast:** On **CHB-MIT**, the red normal bar (`26,283`) towers over the green warning bar (`1,742`). On **Siena**, the class balance reverses—the green preictal bar (`2,359`) is more than 3× taller than the red interictal bar (`763`).
     """)
 
-    with st.expander("📋 View Exact Dataset Characteristics Table (Table 2)", expanded=True):
+    with st.expander("📋 View Exact Dataset Characteristics Table", expanded=True):
         st.dataframe(load_table("table_02_dataset_characteristics.csv"), use_container_width=True)
 
     st.markdown("---")
@@ -560,9 +563,9 @@ elif page == PAGES[2]:
     # =========================================================
     # SECTION B: SEVERE CLASS IMBALANCE IN CHB-MIT (FIGURE 6)
     # =========================================================
-    st.subheader("Step B: Why 'Accuracy' Can Be Misleading — Severe Class Imbalance (`Figure 6`)")
+    st.subheader("Step B: Why 'Accuracy' Can Be Misleading — Severe Class Imbalance ")
     st.caption("💡 **TL;DR Takeaway:** Because 93.8% of CHB-MIT clips are normal (`26,283` vs. `1,742`), a lazy model that never predicts a seizure still gets 93.8% accuracy—which is why we rely on Recall, ROC-AUC, and weighted loss.")
-    show_image("figure_06_chb_label_distribution.png", "Figure 6: CHB-MIT class distribution showing exact window counts and class percentages", size="medium")
+    show_image("figure_06_chb_label_distribution.png", "Figure 7: CHB-MIT class distribution showing exact window counts and class percentages", size="medium")
     st.warning("""
     **How to read every part of this chart:**
     - **Horizontal Axis:** The two brain states in CHB-MIT—**Interictal** (left) and **Preictal** (right).
@@ -577,9 +580,9 @@ elif page == PAGES[2]:
     # =========================================================
     # SECTION C: PATIENT-BY-PATIENT VOLUME (FIGURE 6B & TABLE 4)
     # =========================================================
-    st.subheader("Step C: Recording Volume Across Individual Patients (`Figure 6b`)")
+    st.subheader("Step C: Recording Volume Across Individual Patients ")
     st.caption("💡 **TL;DR Takeaway:** All 10 preprocessed patients sum to `28,025` windows, but only `chb01`–`chb05` contained valid pre-seizure warning clips after strict 30-to-5 minute filtering—forming our 5-patient LOPO cohort.")
-    show_image("figure_06b_chb_windows_by_patient.png", "Figure 6b: CHB-MIT extracted 30-second windows per patient across all 10 subjects", size="medium")
+    show_image("figure_06b_chb_windows_by_patient.png", "Figure 8: CHB-MIT extracted 30-second windows per patient across all 10 subjects", size="medium")
     st.info("""
     **How to read every part of this chart:**
     - **Horizontal Axis:** All **10 preprocessed CHB-MIT patients**, sorted from highest recording volume on the left (`chb04`) to lowest on the right (`chb12`).
@@ -600,7 +603,7 @@ elif page == PAGES[2]:
 # PAGE 3: CHB-MIT GENERALIZATION (ACT I)
 # =========================================================
 elif page == PAGES[3]:
-    st.header("3. Act I (RQ1): Can the Model Generalize to Unseen Patients?")
+    st.header("Act I (RQ1): Can the Model Generalize to Unseen Patients?")
     st.write("To simulate real hospital deployment, we used strict **Leave-One-Patient-Out (LOPO)** cross-validation: the model trains on 4 valid Boston patients and is tested on the **5th patient it has never seen before**, repeated across all 5 patients.")
 
     # Quick at-a-glance Act I KPI strip
@@ -615,9 +618,9 @@ elif page == PAGES[3]:
     # =========================================================
     # STEP A: STATISTICAL BASELINES (FIGURE 7)
     # =========================================================
-    st.subheader("Step A: How Do Traditional ML Models Perform on Unseen Patients? (`Figure 7`)")
+    st.subheader("Step A: How Do Traditional ML Models Perform on Unseen Patients?")
     st.caption("💡 **TL;DR Takeaway:** Both Logistic Regression (`0.41` ROC-AUC) and Random Forest (`0.44` ROC-AUC) score below random chance (`0.50`) on unseen patients, with wide `± SD` error bars across folds.")
-    show_image("figure_07_baseline_model_comparison.png", "Figure 7: Baseline model comparison on CHB-MIT LOPO (Mean ± SD across 5 patient folds)", size="medium")
+    show_image("figure_07_baseline_model_comparison.png", "Figure 9: Baseline model comparison on CHB-MIT LOPO (Mean ± SD across 5 patient folds)", size="medium")
     st.info("""
     **Questions & Answers to Read This Chart:**
     - **What do the bars, numbers, and vertical error lines show?** Each bar shows the **mean score across all 5 unseen patient folds** (printed to 2 decimal places above each bar), while the thin black **`± SD` error bars** show how much scores fluctuate from patient to patient.
@@ -631,9 +634,9 @@ elif page == PAGES[3]:
     # =========================================================
     # STEP B: 1D-CNN VS BASELINES (FIGURE 9 & TABLE 8)
     # =========================================================
-    st.subheader("Step B: Does the 1D-CNN Beat the Baselines on Unseen Patients? (`Figure 9`)")
+    st.subheader("Step B: Does the 1D-CNN Beat the Baselines on Unseen Patients?")
     st.caption("💡 **TL;DR Takeaway:** Learning directly from raw waveforms pushes the 1D-CNN to `0.57` (`0.568`) ROC-AUC—beating random chance (`0.50`) and outperforming both statistical baselines.")
-    show_image("figure_09_chb_lopo_model_comparison.png", "Figure 9: CHB-MIT patient-independent (LOPO) model comparison (Mean ± SD)", size="medium")
+    show_image("figure_09_chb_lopo_model_comparison.png", "Figure 10: CHB-MIT patient-independent (LOPO) model comparison (Mean ± SD)", size="medium")
     st.success("""
     **Questions & Answers to Read This Chart:**
     - **What is the biggest takeaway?** Look at the **red `ROC-AUC` bars** across all 4 models: the 1D-CNN jumps to **`0.57`** (`0.568`), rising above random chance (`0.50`) and outperforming both `Logistic Regression` (`0.41`) and `Random Forest (0.1)` (`0.44`).
@@ -679,9 +682,9 @@ elif page == PAGES[3]:
     # =========================================================
     # STEP C: PATIENT-SPECIFIC VS INDEPENDENT (FIGURE 15)
     # =========================================================
-    st.subheader("Step C: Why Academic Papers Report '99% Accuracy' — The Reality Check (`Figure 15`)")
+    st.subheader("Step C: Why Academic Papers Report '99% Accuracy' — The Reality Check")
     st.caption("💡 **TL;DR Takeaway:** Testing on the same person yields `0.99` (`0.990`) ROC-AUC because the model memorizes personal brainwaves; unseen-patient LOPO (`0.57` / `0.568` AUC) reveals the true clinical challenge.")
-    show_image("figure_15_patient_specific_vs_independent.png", "Figure 15: Generalisation gap between patient-independent LOPO (left) and patient-specific upper bound (right)", size="medium")
+    show_image("figure_15_patient_specific_vs_independent.png", "Figure 11: Generalisation gap between patient-independent LOPO (left) and patient-specific upper bound (right)", size="medium")
     st.warning("""
     **Questions & Answers to Read This Chart:**
     - **What is being compared on the horizontal axis?**
@@ -696,9 +699,9 @@ elif page == PAGES[3]:
     # =========================================================
     # STEP D: SOURCE CNN TRAINING STABILITY (FIGURE 16)
     # =========================================================
-    st.subheader("Step D: Training the Final Boston Source Model (`Figure 16`)")
+    st.subheader("Step D: Training the Final Boston Source Model")
     st.caption("💡 **TL;DR Takeaway:** Weighted BCE training loss drops smoothly from `0.805` to `0.481` across epochs `1` to `5`, confirming stable convergence before cross-hospital testing.")
-    show_image("figure_16_chb_source_training_loss.png", "Figure 16: Training loss curve for the final CHB-MIT source 1D-CNN across epochs 1–5", size="compact")
+    show_image("figure_16_chb_source_training_loss.png", "Figure 12: Training loss curve for the final CHB-MIT source 1D-CNN across epochs 1–5", size="compact")
     st.info("""
     **Questions & Answers to Read This Chart:**
     - **What does `Training Epoch` (`1` to `5`) on the horizontal axis mean?** Each integer tick (`1, 2, 3, 4, 5`) represents one complete pass where the 1D-CNN reads through every training window across all 5 valid Boston patients (`chb01`–`chb05`).
@@ -724,7 +727,7 @@ elif page == PAGES[3]:
 # PAGE 4: CROSS-DATASET TRANSFER — SIENA (ACT II)
 # =========================================================
 elif page == PAGES[4]:
-    st.header("4. Act II (RQ2): What Happens at a Completely Different Hospital? (Siena, Italy)")
+    st.header("Act II (RQ2): What Happens at a Completely Different Hospital? (Siena, Italy)")
     st.write("""
     Even when two hospitals use the same 16 electrode pairs and 256 Hz sampling rate, real-world clinical deployment faces **domain shift**: 
     differences in EEG recording hardware, reference-to-bipolar signal conversion, and adult (Siena, Italy) vs. pediatric (CHB-MIT, Boston) brain physiology. 
@@ -743,9 +746,9 @@ elif page == PAGES[4]:
     # =========================================================
     # STEP A: ZERO-SHOT CROSS-HOSPITAL DROP (FIGURE 12 & TABLE 9)
     # =========================================================
-    st.subheader("Step A: Zero-Shot Deployment — Testing Boston Models Directly on Italy (`Figure 12`)")
+    st.subheader("Step A: Zero-Shot Deployment — Testing Boston Models Directly on Italy")
     st.caption("💡 **TL;DR Takeaway:** Shipping the Boston 1D-CNN directly to Italy without local calibration drops ROC-AUC from `0.568` to `0.395`—falling below the red `Random Chance (AUC = 0.50)` line.")
-    show_image("figure_12_chb_to_siena_drop.png", "Figure 12: Cross-dataset generalisation comparing CHB-MIT LOPO AUC (blue) vs. Siena zero-shot AUC (orange)", size="medium")
+    show_image("figure_12_chb_to_siena_drop.png", "Figure 13: Cross-dataset generalisation comparing CHB-MIT LOPO AUC (blue) vs. Siena zero-shot AUC (orange)", size="medium")
     st.warning("""
     **Questions & Answers to Read This Chart:**
     - **What do the bars and red dashed line show?** For each model (`LR`, `RF`, `CNN`), the **blue bar (`CHB AUC`)** shows its average score in Boston, the **orange bar (`Siena AUC`)** shows its uncalibrated zero-shot score in Italy, and the **red dashed line** marks **`Random Chance (AUC = 0.50)`**.
@@ -753,7 +756,7 @@ elif page == PAGES[4]:
     - **Why did `LR` (`0.414` → `0.477`) and `RF` (`0.438` → `0.545`) look flat or slightly higher?** Hand-crafted summary statistics are less sensitive to raw waveform shifts, but as Table 9 and Act III show, they still fail clinically because they trigger constant false alarms on Siena patients (`~234–239/hr`).
     """)
 
-    with st.expander("📋 View Full Zero-Shot CHB-MIT → Siena Transfer Metrics (Table 9)", expanded=False):
+    with st.expander("📋 View Full Zero-Shot CHB-MIT → Siena Transfer Metrics", expanded=False):
         st.dataframe(load_table("table_09_chb_to_siena_transfer_results.csv"), use_container_width=True)
 
     st.markdown("---")
@@ -761,9 +764,9 @@ elif page == PAGES[4]:
     # =========================================================
     # STEP B: TARGET-DOMAIN FINE-TUNING PROCESS (FIGURE 16b)
     # =========================================================
-    st.subheader("Step B: Fixing Domain Shift — Light Local Fine-Tuning on 4 Siena Patients (`Figure 16b`)")
+    st.subheader("Step B: Fixing Domain Shift — Light Local Fine-Tuning on 4 Siena Patients")
     st.caption("💡 **TL;DR Takeaway:** Fine-tuning for 5 epochs on 4 local Siena patients (`1,059` windows) drives training loss down (`1.68 → 0.41`) while unseen Siena holdout ROC-AUC climbs (`0.525 → 0.585`) without overfitting.")
-    show_image("figure_16b_siena_finetune_training_loss.png", "Figure 16b: Siena target-domain fine-tuning — Weighted BCE training loss (left) vs. unseen holdout ROC-AUC (right)", size="medium")
+    show_image("figure_16b_siena_finetune_training_loss.png", "Figure 14: Siena target-domain fine-tuning — Weighted BCE training loss (left) vs. unseen holdout ROC-AUC (right)", size="medium")
     st.info("""
     **Questions & Answers to Read This Dual-Axis Chart:**
     - **Why are there two curves on this plot?**
@@ -777,9 +780,9 @@ elif page == PAGES[4]:
     # =========================================================
     # STEP C: ZERO-SHOT VS FINE-TUNED RECOVERY (FIGURE 13 & TABLE 10)
     # =========================================================
-    st.subheader("Step C: Did Fine-Tuning Recover Performance on Unseen Siena Patients? (`Figure 13`)")
+    st.subheader("Step C: Did Fine-Tuning Recover Performance on Unseen Siena Patients?")
     st.caption("💡 **TL;DR Takeaway:** Light calibration boosts ROC-AUC from `0.40` to `0.59` (`+0.190`), and pairing it with the `0.1` alert dial reaches `0.74` (`73.9%`) Recall and `0.78` F1 Score.")
-    show_image("figure_13_finetuning_improvement.png", "Figure 13: Cross-dataset recovery comparing zero-shot vs. fine-tuned 1D-CNN on Siena", size="medium")
+    show_image("figure_13_finetuning_improvement.png", "Figure 15: Cross-dataset recovery comparing zero-shot vs. fine-tuned 1D-CNN on Siena", size="medium")
     st.success("""
     **Questions & Answers to Read This Chart:**
     - **What do the 4 groups on the horizontal axis show?** The left two groups show the **Zero-Shot CNN** (before seeing any Siena data); the right two groups show the **Fine-Tuned CNN** (after 5 epochs of calibration on 4 patients), each evaluated at decision thresholds `0.5` and `0.1`.
@@ -839,9 +842,9 @@ elif page == PAGES[5]:
 
     st.markdown("---")
 
-    st.subheader("Step A: Advance Seizure Warnings vs. False Alarms Per Hour (`Figure 14`)")
+    st.subheader("Step A: Advance Seizure Warnings vs. False Alarms Per Hour")
     st.caption("💡 **TL;DR Takeaway:** Traditional baselines achieve 100.0% event sensitivity only by sounding false alarms on ~98% of windows (`234.3–239.4/hr`), whereas the fine-tuned 1D-CNN preserves `100.0%` event sensitivity while cutting false alerts by ~29% (169.3/hr).")
-    show_image("figure_14_event_level_comparison.png", "Figure 14: Event-level clinical trade-off — Seizure Event Sensitivity (left) vs. Approx. False Alarm Burden per hour (right)", size="wide")
+    show_image("figure_14_event_level_comparison.png", "Figure 16: Event-level clinical trade-off — Seizure Event Sensitivity (left) vs. Approx. False Alarm Burden per hour (right)", size="wide")
     st.warning("""
     **How to read both side-by-side panels:**
     - **Left Panel — `Seizure Event Sensitivity (Higher is Better)`:** Measures the percentage of upcoming seizures where **at least one warning** fired during the 30-to-5 minute pre-ictal window:
