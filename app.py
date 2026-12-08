@@ -87,7 +87,7 @@ page = st.sidebar.radio("Select Section:", PAGES, key="current_page")
 
 # Format: (Abbreviation / Term, Stands For (Full Form), Category, Plain-English Meaning)
 GLOSSARY_TERMS = [
-    # --- Brain & Medical ---
+    # Brain & Medical 
     ("EEG", "Electroencephalogram", "Brain & Medical",
      "A non-invasive test using small scalp sensors to record the brain's electrical waves over time."),
     ("CHB-MIT", "Children's Hospital Boston – Massachusetts Institute of Technology", "Brain & Medical",
@@ -101,7 +101,7 @@ GLOSSARY_TERMS = [
     ("Ictal & Post-ictal", "During Seizure & After Seizure (Clinical Terms)", "Brain & Medical",
      "Ictal is the active seizure itself; Post-ictal is the recovery period right after. Both are excluded so the model learns early warnings rather than active seizures."),
 
-    # --- Signal & Data Engineering ---
+    # Signal & Data Engineering
     ("EDF", "European Data Format", "Signal & Data",
      "The standard medical file format hospitals use to store raw brainwave recordings."),
     ("Hz", "Hertz (Samples / Cycles per Second)", "Signal & Data",
@@ -119,7 +119,7 @@ GLOSSARY_TERMS = [
     (".npz & OOM", "NumPy Zipped Archive & Out-Of-Memory", "Signal & Data",
      "Saving processed clips in compressed .npz disk chunks so 31,147 windows load safely without crashing computer memory (OOM)."),
 
-    # --- AI & Modeling ---
+    # AI & Modeling
     ("1D-CNN", "One-Dimensional Convolutional Neural Network", "AI & Modeling",
      "A deep learning model that slides pattern detectors directly across raw brainwave curves over time."),
     ("ML & AI", "Machine Learning & Artificial Intelligence", "AI & Modeling",
@@ -137,7 +137,7 @@ GLOSSARY_TERMS = [
     ("BN, ReLU, Dropout & Sigmoid", "Core Neural Network Layers", "AI & Modeling",
      "Batch Normalization (BN) stabilizes signals, ReLU activates key wave features, Dropout (30%) prevents memorization, and Sigmoid outputs a 0%–100% risk score."),
 
-    # --- Metrics & Alerts ---
+    #Metrics & Alerts
     ("ROC-AUC", "Receiver Operating Characteristic – Area Under the Curve", "Metrics & Alerts",
      "Overall ability to rank warning clips higher than normal clips across all thresholds (0.50 = random coin flip; 1.00 = perfect)."),
     ("Recall (Sensitivity)", "True Positive Rate", "Metrics & Alerts",
@@ -151,7 +151,7 @@ GLOSSARY_TERMS = [
     ("Event Sensitivity & Burden/hr", "Seizure-Level Detection Rate & False Positives per Hour", "Metrics & Alerts",
      "Event Sensitivity checks if at least one warning fired before a seizure; Burden/hr counts false alarms per hour during normal periods."),
 
-    # --- Clinical & Future Terms ---
+    #Clinical & Future Terms
     ("ICU & EMU", "Intensive Care Unit & Epilepsy Monitoring Unit", "Clinical & Research",
      "Specialized hospital wards where continuous bedside EEG monitoring is used to watch critically ill or epilepsy patients."),
     ("ICA & EMG", "Independent Component Analysis & Electromyography", "Clinical & Research",
@@ -203,7 +203,7 @@ if page == PAGES[0]:
     """)
 
     # ---------------------------------------------------------
-    # 1. PLAIN-ENGLISH VISUAL GUIDE (FOR NON-TECH READERS)
+    # 1. PLAIN-ENGLISH VISUAL GUIDE 
     # ---------------------------------------------------------
     st.markdown("### 🗺️ The Whole Project in 60 Seconds")
 
@@ -827,7 +827,7 @@ elif page == PAGES[4]:
 # PAGE 5: CLINICAL EVENT-LEVEL BURDEN (ACT III)
 # =========================================================
 elif page == PAGES[5]:
-    st.header("5. Act III (RQ3): Is This Ready for a Hospital Bedside? (Clinical Burden Analysis)")
+    st.header("Act III (RQ3): Is This Ready for a Hospital Bedside? (Clinical Burden Analysis)")
     st.write("""
     High window-level recall does not automatically make a medical device usable in an intensive care unit. 
     In Act III, we translated our Siena predictions into **event-level clinical metrics** to measure the real trade-off between 
@@ -882,7 +882,7 @@ elif page == PAGES[5]:
 # PAGE 6: APPENDIX & METADATA
 # =========================================================
 elif page == PAGES[6]:
-    st.header("6. Appendix & Metadata: Dissertation Structure, Code Architecture & Glossary")
+    st.header("Appendix & Metadata: Dissertation Structure, Code Architecture & Glossary")
     st.write("This reference hub connects every dashboard chapter to the Master's dissertation research questions (`RQ1`–`RQ3`), the modular repository structure, and the complete abbreviation decoder.")
 
     st.subheader("1. Chapter-to-Research-Question Mapping")
