@@ -41,13 +41,13 @@ def show_image(filename, caption, size="medium"):
             st.info(f"Image '{filename}' not found in assets/ folder.")
 
 PAGES = [
-    "0. Executive Summary & Takeaways",
-    "1. Architecture & Methodology",
-    "2. Dataset Characteristics",
-    "3. Act I: Unseen Patients (CHB-MIT)",
-    "4. Act II: Unseen Hospital (Siena)",
-    "5. Act III: Clinical Viability & Burden",
-    "6. Appendix & Metadata"
+    "Executive Summary & Takeaways",
+    "Architecture & Methodology",
+    "Dataset Characteristics",
+    "Act I: Unseen Patients (CHB-MIT)",
+    "Act II: Unseen Hospital (Siena)",
+    "Act III: Clinical Viability & Burden",
+    "Appendix & Metadata"
 ]
 
 if "current_page" not in st.session_state:
@@ -82,8 +82,8 @@ def render_chapter_nav(current_idx):
 # ---------------------------------------------------------
 # Sidebar Navigation & Searchable Plain-English Glossary
 # ---------------------------------------------------------
-st.sidebar.title("🧭 Project Storyline")
-page = st.sidebar.radio("Select Chapter/Section:", PAGES, key="current_page")
+st.sidebar.title("🧠 Project Showcase ")
+page = st.sidebar.radio("Select Section:", PAGES, key="current_page")
 
 # Format: (Abbreviation / Term, Stands For (Full Form), Category, Plain-English Meaning)
 GLOSSARY_TERMS = [
@@ -163,7 +163,7 @@ GLOSSARY_TERMS = [
 ]
 
 st.sidebar.markdown("---")
-with st.sidebar.expander("📖 Plain-English Glossary (Searchable)", expanded=True):
+with st.sidebar.expander("📖 Glossary (Searchable)", expanded=True):
     search_term = st.text_input("🔍 Filter terms (e.g. AUC, EDF, LOPO):", placeholder="Type any abbreviation...").strip().lower()
     if search_term:
         matches = [
@@ -196,7 +196,7 @@ st.markdown("---")
 # PAGE 0: EXECUTIVE SUMMARY & PROJECT TAKEAWAYS
 # =========================================================
 if page == PAGES[0]:
-    st.header("Executive Summary: End-to-End Project Overview")
+    st.header("CompleteProject Overview:")
     st.write("""
     This project investigates whether deep learning can predict epileptic seizures **5 to 30 minutes before onset** 
     not only on **brand-new patients**, but also across **completely different hospitals and recording equipment**.
@@ -205,7 +205,7 @@ if page == PAGES[0]:
     # ---------------------------------------------------------
     # 1. PLAIN-ENGLISH VISUAL GUIDE (FOR NON-TECH READERS)
     # ---------------------------------------------------------
-    st.markdown("### 🗺️ The Whole Project in 60 Seconds (Visual Overview)")
+    st.markdown("### 🗺️ The Whole Project in 60 Seconds")
 
     step1, arr1, step2, arr2, step3, arr3, step4 = st.columns([4, 0.5, 4, 0.5, 4, 0.5, 4])
 
@@ -216,7 +216,7 @@ if page == PAGES[0]:
         Collected scalp brainwave (**EEG**) recordings from **10 children in Boston** (CHB-MIT) and **8 adults in Italy** (Siena), converting recordings from different machines into one identical 16-sensor setup.
         """)
     with arr1:
-        st.markdown("<h3 style='text-align: center; padding-top: 45px;'>➡️</h3>", unsafe_allow_html=True)
+        st.markdown("<h3 style='text-align: center; padding-top: 45px;'>➡️   </h3>", unsafe_allow_html=True)
 
     with step2:
         st.info("""
@@ -225,7 +225,7 @@ if page == PAGES[0]:
         Broke recordings into **30-second segments** so a **deep learning model** could learn to separate normal brainwaves from the **25-minute pre-seizure period**.
         """)
     with arr2:
-        st.markdown("<h3 style='text-align: center; padding-top: 45px;'>➡️</h3>", unsafe_allow_html=True)
+        st.markdown("<h3 style='text-align: center; padding-top: 45px;'>➡️   </h3>", unsafe_allow_html=True)
 
     with step3:
         st.warning("""
@@ -235,7 +235,7 @@ if page == PAGES[0]:
         - **Test B:** Tested the Boston-trained ML model at a hospital in Italy—scores dipped on unfamiliar equipment, then recovered after fine-tuning on just 4 Italian patients.
         """)
     with arr3:
-        st.markdown("<h3 style='text-align: center; padding-top: 45px;'>➡️</h3>", unsafe_allow_html=True)
+        st.markdown("<h3 style='text-align: center; padding-top: 45px;'>➡️   </h3>", unsafe_allow_html=True)
 
     with step4:
         st.success("""
@@ -247,7 +247,7 @@ if page == PAGES[0]:
     # ---------------------------------------------------------
     # 2. COMBINED ANALOGIES & CLINICAL CONTEXT EXPANDER
     # ---------------------------------------------------------
-    with st.expander("💡 New to Brainwaves & Medical AI? Read This 30-Second Plain-English Guide", expanded=True):
+    with st.expander("💡 New to Brainwaves & Medical AI? Read This simple guide", expanded=True):
         ana_col1, ana_col2 = st.columns(2)
 
         with ana_col1:
@@ -270,12 +270,13 @@ if page == PAGES[0]:
     # ---------------------------------------------------------
     # 3. TOP-LEVEL KPI SUMMARY STRIP (FOR TECHNICAL REVIEWERS)
     # ---------------------------------------------------------
-    st.markdown("### 📊 Headline Engineering & Clinical Metrics")
-    k1, k2, k3, k4 = st.columns(4)
+    st.markdown("### 📊 Engineering & Clinical Metrics")
+    k1, k2, k3, k4, k5 = st.columns(5)
     k1.metric("Total EEG Data", "31,147 Windows", "CHB-MIT (28,025) + Siena (3,122)")
-    k2.metric("Unseen-Patient AUC", "0.568", "1D-CNN vs 0.438 Best Baseline")
+    k2.metric("Unseen-Patient AUC", "0.568", "1D-CNN vs 0.438 Best Baseline Model")
     k3.metric("Cross-Hospital Recovery", "0.585 AUC", "+0.190 after 5-epoch fine-tuning")
-    k4.metric("Fine-Tuned Sensitivity", "73.9% Window / 100% Event", "At 0.1 clinical alert threshold")
+    k4.metric("Fine-Tuned Sensitivity", "75.5% Recall", "At 0.1 clinical alert threshold")
+    k5.metric("Fine-Tuned Specificity", "67.8% AUC", "At 0.1 clinical alert threshold")
 
     st.markdown("---")
 
@@ -341,7 +342,7 @@ if page == PAGES[0]:
             "Best Model": "1D-CNN Fine-Tuned (0.1)",
             "ROC-AUC": "0.585",
             "Recall / Sensitivity": "100% Event",
-            "Key Takeaway": "Cuts false alerts to ~170.6/hr vs ~239.4/hr for LR (max 240/hr)"
+            "Key Takeaway": "Cuts false alerts to ~169.3/hr vs ~239.4/hr for LR (max 240/hr)"
         }
     ])
     st.dataframe(summary_results, use_container_width=True, hide_index=True)
@@ -735,7 +736,7 @@ elif page == PAGES[4]:
     m1.metric("Zero-Shot CNN AUC", "0.395", "-0.173 drop from Boston (0.568)")
     m2.metric("Fine-Tuned CNN AUC", "0.585", "+0.190 recovery (beats Boston)")
     m3.metric("Fine-Tuned Recall (@ 0.1)", "73.9%", "+20.6% vs zero-shot (53.3%)")
-    m4.metric("Fine-Tuned Accuracy (@ 0.1)", "66.4%", "+17.6% vs zero-shot (48.8%)")
+    m4.metric("Fine-Tuned Accuracy (@ 0.1)", "66.1%", "+17.4% vs zero-shot (48.8%)")
 
     st.markdown("---")
 
@@ -785,8 +786,8 @@ elif page == PAGES[4]:
     - **Look at the red `ROC-AUC` bars (`0.40` → `0.59`):** Fine-tuning boosts ROC-AUC by **`+0.190`** (`0.395` → `0.585`), completely erasing the cross-hospital drop and outperforming our original Boston LOPO benchmark (`0.568`).
     - **Why is `CNN Fine-Tuned (Threshold = 0.1)` the clear winner?** Combining local fine-tuning with the sensitive `0.1` alert threshold drives strong gains across every metric:
       - **`Recall` (green):** Jumps from **`0.53`** (`53.3%`) to **`0.74`** (`73.9%`)—catching roughly 3 out of every 4 pre-seizure warning clips.
-      - **`Accuracy` (blue):** Jumps from **`0.49`** (`48.8%`) to **`0.66`** (`66.4%`).
-      - **`F1 Score` (orange):** Jumps from **`0.61`** to **`0.78`** (`0.785`) *(note: Siena's holdout windows contain a higher proportion of pre-ictal segments than Boston, which naturally lifts F1)*.
+     - **`Accuracy` (blue):** Jumps from **`0.49`** (`48.8%`) to **`0.66`** (`66.1%`).
+    - **`F1 Score` (orange):** Jumps from **`0.61`** to **`0.78`** (`0.782`) *(note: Siena's holdout windows contain a higher proportion of pre-ictal segments than Boston, which naturally lifts F1)*.
     """)
 
     # Interactive Threshold Dial Simulator (Real Notebook Sweep Data)
@@ -794,10 +795,10 @@ elif page == PAGES[4]:
     st.write("Move the slider below to see how changing the decision cutoff on the **Fine-Tuned Siena 1D-CNN** trades off seizure sensitivity against strictness:")
 
     siena_ft_sweep = {
-        0.1: {"acc": "66.4%", "f1": "0.785", "recall": "73.9%", "auc": "0.585", "note": "Recommended clinical setting: catches roughly 3 out of 4 pre-seizure warning clips."},
+        0.1: {"acc": "66.1%", "f1": "0.782", "recall": "73.9%", "auc": "0.585", "note": "Recommended clinical setting: catches roughly 3 out of 4 pre-seizure warning clips."},
         0.2: {"acc": "58.2%", "f1": "0.704", "recall": "60.4%", "auc": "0.585", "note": "Moderate sensitivity: catches ~60% of pre-seizure warning clips."},
         0.3: {"acc": "51.7%", "f1": "0.624", "recall": "48.6%", "auc": "0.585", "note": "Balanced cutoff: misses roughly half of early warning clips."},
-        0.5: {"acc": "39.3%", "f1": "0.439", "recall": "28.8%", "auc": "0.585", "note": "Default ML cutoff (50%): too strict for subtle pre-seizure signals."},
+        0.5: {"acc": "39.4%", "f1": "0.437", "recall": "28.5%", "auc": "0.585", "note": "Default ML cutoff (50%): too strict for subtle pre-seizure signals."},
         0.7: {"acc": "25.1%", "f1": "0.169", "recall": "9.2%",  "auc": "0.585", "note": "High cutoff: misses over 90% of pre-seizure warnings."},
         0.9: {"acc": "18.2%", "f1": "0.015", "recall": "0.8%",  "auc": "0.585", "note": "Extreme cutoff: almost never triggers an alarm."}
     }
@@ -833,13 +834,13 @@ elif page == PAGES[5]:
     m1, m2, m3, m4 = st.columns(4)
     m1.metric("Max Checks / Hour", "240 windows", "30s window, 15s step")
     m2.metric("Baseline False Burden", "~234.3–239.4 / hr", "Alarms on ~98% of windows")
-    m3.metric("Fine-Tuned CNN Burden", "170.6 / hr", "-29% fewer false alarms vs LR")
+    m3.metric("Fine-Tuned CNN Burden", "169.3 / hr", "-29% fewer false alarms vs LR")
     m4.metric("Event Sensitivity", "100.0%", "Warns ahead of every seizure")
 
     st.markdown("---")
 
     st.subheader("Step A: Advance Seizure Warnings vs. False Alarms Per Hour (`Figure 14`)")
-    st.caption("💡 **TL;DR Takeaway:** Traditional baselines achieve 100.0% event sensitivity only by sounding false alarms on ~98% of windows (`234.3–239.4/hr`), whereas the fine-tuned 1D-CNN preserves `100.0%` event sensitivity while cutting false alerts by ~29% (`170.6/hr`).")
+    st.caption("💡 **TL;DR Takeaway:** Traditional baselines achieve 100.0% event sensitivity only by sounding false alarms on ~98% of windows (`234.3–239.4/hr`), whereas the fine-tuned 1D-CNN preserves `100.0%` event sensitivity while cutting false alerts by ~29% (169.3/hr).")
     show_image("figure_14_event_level_comparison.png", "Figure 14: Event-level clinical trade-off — Seizure Event Sensitivity (left) vs. Approx. False Alarm Burden per hour (right)", size="wide")
     st.warning("""
     **How to read both side-by-side panels:**
@@ -847,7 +848,7 @@ elif page == PAGES[5]:
       - `LR (Zero-Shot)` and `RF (0.1) (Zero-Shot)` (blue bars) hit **`100.0%`**, `CNN (0.1) (Zero-Shot)` (orange bar) hits **`95.8%`**, and **`CNN (0.1) (Fine-Tuned)`** (green bar) restores **`100.0%`** seizure detection.
     - **Right Panel — `Approx. False Alarm Burden (Lower is Better)`:** Measures how many false alarms per hour trigger during normal (interictal) periods (where `240` windows = `1 hour` of 15-second steps):
       - **`LR (Zero-Shot)` (`239.4/hr`)** and **`RF (0.1) (Zero-Shot)` (`234.3/hr`)** sound an alarm on almost *every single window*—proving their 100% sensitivity is an illusion caused by crying wolf nonstop.
-      - **`CNN (0.1) (Zero-Shot)` (`141.9/hr`)** and **`CNN (0.1) (Fine-Tuned)` (`170.6/hr`)** slash false-alarm burden by **~29% to 41%** compared to Logistic Regression while still warning before seizures occur.
+      - **`CNN (0.1) (Zero-Shot)` (`141.9/hr`)** and **`CNN (0.1) (Fine-Tuned) (169.3/hr)** slash false-alarm burden by **~29% to 41%** compared to Logistic Regression while still warning before seizures occur.
     """)
 
     st.caption("ℹ️ **Methodological Note:** Because normal baseline clips were subsampled (`max 80 windows per file`), hourly false-positive burden is estimated over the retained evaluation windows (where 240 windows = 1 hour of 15-second steps).")
